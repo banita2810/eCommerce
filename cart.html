@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Stationery & Co.</title>
+     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- JS started -->
+     
+    <script>
+       document.addEventListener("DOMContentLoaded", function() {
+    // Target the table body, not the container div
+    const cartTableBody = document.getElementById("cart-items-body");
+    const grandTotalEl = document.getElementById("grand-total");
+    
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+
+    cartTableBody.innerHTML = ""; // Clear existing rows
+
+    if (cart.length === 0) {
+        cartTableBody.innerHTML = "<tr><td colspan='5' style='text-align:center;'>Your cart is empty</td></tr>";
+    } else {
+        cart.forEach((item, index) => {
+            // Use properties: name, price, quantity
+            let itemTotal = item.price * item.quantity;
+            total += itemTotal;
+
+            // Create a table row instead of a div
+            let row = `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>Rs. ${item.price}</td>
+                    <td>${item.quantity}</td>
+                    <td>Rs. ${itemTotal}</td>
+                    <td><button class="remove-btn" onclick="removeItem(${index})">Remove</button></td>
+                </tr>`;
+            cartTableBody.innerHTML += row;
+        });
+    }
+    grandTotalEl.innerText = total;
+});
+
+// Move this outside the event listener to make it global
+function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+    </script>
+
+    <!-- JS ended -->
+
+
+    <div class="cart-page">
+        <header class="top-bar">
+            <a href="products.html" class="back-link">
+                <img src="previous.png" class="img-back" alt="back">
+                <span>Back to Shopping</span>
+            </a>
+             <h1 class="page-title">Your Shopping Cart</h1>
+        </header>
+        <div class="cart-container">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items-body"></tbody>
+            </table>
+            <div class="cart-summary">
+                <h3>Total Amount: <span id="grand-total">Rs. 0 </span></h3>
+                <button class="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+       
+    </div>
+    
+</body>
+</html>

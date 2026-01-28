@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stationery & Co.</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+   <span id="greeting">Hi, Guest!</span>
+    <script>
+    let storedName =localStorage.getItem("username");
+
+    if(storedName){
+        document.getElementById("greeting").innerHTML = "👋🏻Hi," + storedName;
+    }else{
+       document.getElementById("greeting").innerHTML = "👤Hi, Guest"; 
+    }
+</script>
+    <!-- header -->
+    <header class="header">
+          <nav class="navbar">
+        <div class="logo">
+            <img src="main-icon.jpg" alt="Logo" class="logo-img">
+            <div class="brand-text">
+            Stationery &amp; Co.
+            </div>
+        </div>
+      
+            <ul class="nav-links">
+            <li><a class="nav-item" href="index.html">Home</a></li>
+            <li class="nav-item has-dropdown" >
+                <button class="category-btn">
+                    Categories
+                    <i class="fa-solid fa-caret-down"></i>
+                </button>
+                 <div class="dropdown">
+                    <a href="products.html#student"><i class="fa-solid fa-pen"></i></i>Student Items</a>
+                    <a href="products.html#office-essentials"><i class="fa-solid fa-briefcase"></i>Office Essentials</a>
+                    <a href="products.html#novels"><i class="fa-solid fa-book"></i>Novels</a>
+                    <a href="products.html#games-sports"><i class="fa-solid fa-dice"></i>Games & Sports</a>
+                 </div>
+            </li>
+            <li><a class="nav-item" href="about.html">About</a></li>
+            <li><a class="nav-item" href="cart.html" class="cart">Cart</a></li>
+            <li><a class="nav-item" href="login.html" class="login-btn">Login</a></li>
+            </ul> 
+        </nav>
+    </header>
+
+    <!-- hero section -->
+
+    <section class="hero">
+        
+        <h1>All Your Stationery Needs, One Place</h1>
+        <p>Quality Stationery for students and professionals.</p>
+        <a href="products.html" class="shop-now">Shop Now</a>
+    </section>
+   
+</body>
+</html>

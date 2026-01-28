@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Stationery & Co.</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="login-page">
+    <div class="login-container">
+        <h2 id="login-title">Welcome Back!</h2>
+        <p id="login-subtitle">Login to your account</p>
+
+        <form id="login-form" onsubmit="loginUser(event)">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="email" placeholder="example@gmail.com" required>
+            <input type="password" placeholder="password" required>
+            <button type="submit">Login</button>
+        </form>
+        <div id="logout-section" style="display: none;">
+            <!-- <p>You are currently logged in.</p> -->
+            <button type="button" onclick="logoutUser()" class="logout-btn">Logout</button>
+        </div>
+        <a href="index.html" class="login-back"> <i class="fa-solid fa-arrow-left"></i>Back to Home</a>
+    </div>
+    <script>
+        window.onload = function(){
+            let storedName = localStorage.getItem("username");
+
+            if(storedName){
+                document.getElementById("login-form").style.display = "none";
+                document.getElementById("login-title").innerText = "Hi, "+storedName;
+                document.getElementById("login-subtitle").innerText = "You are already logged in.";
+                 document.getElementById("logout-section").style.display = "block";
+            }
+        }
+
+        function logoutUser(){
+            // remove the name from the browser memory
+            localStorage.removeItem("username");
+
+            //Reload the page to show the empty form again
+            window.location.reload();
+
+        }
+
+
+
+        function loginUser(event){
+            event.preventDefault();
+            let name = document.getElementById("username").value;
+
+            //store this name in the browser
+            localStorage.setItem("username", name);
+
+            //go back to the home page
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

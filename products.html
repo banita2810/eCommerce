@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Stationery & Co.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- JS  -->
+    <script>
+        function addToCart(name,price){
+            let cart=JSON.parse(localStorage.getItem("cart")) ||[];
+            // check if the item already exists
+
+            let existingItem = cart.find(item =>item.name === name);
+            if(existingItem){
+                existingItem.quantity+=1;
+            }else{
+                cart.push({
+                name: name, 
+                price: parseFloat(price),
+                quantity:1
+            });
+            }
+            
+            localStorage.setItem("cart",JSON.stringify(cart));
+            // alert(name + " added to cart");
+            window.location.href="cart.html";
+        }
+    </script>
+    <!-- End -->
+
+    <div class="products-page">
+        <header class="top-bar">
+            <a href="index.html" class="back-link"> 
+                <!-- <img src="previous.png" class="img-back" alt="back"> -->
+                <span class="back-btn">Back to Home</span>
+               
+            </a>
+
+            <h1 class="heading">Explore Our Stationery</h1>
+
+            <a href="cart.html" class="cart-btn-span">
+                 <span class="cart-btn">View Cart</span> 
+            </a>
+        </header>
+        
+            
+
+        <div id="student-items" class="category-section">
+            <h2 class="section-heading">Student Items</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="spiral-notebook.webp" alt="notebook">
+                <div class="product-info">
+                    <h3 >Spiral Notebook</h3>
+                    <p>A5 size, 160 pages</p>
+                    <span class="price">Rs. 150</span>
+                    <button class="add-to-cart" onclick="addToCart('Spiral Notebook','160')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="geometry.webp" alt="geometry-box">
+                <div class="product-info">
+                    <h3>Geometry Box</h3>
+                    <p>Full Set with Compass</p>
+                    <span class="price">Rs. 250</span>
+                    <button class="add-to-cart"  onclick="addToCart('Geometry Box','250')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="highlighters.webp" alt="highlighters">
+                <div class="product-info">
+                    <h3>Highlighters</h3>
+                    <p>Flair 5 set Pastel Hi-lighter Pouch Pack</p>
+                    <span class="price">Rs. 100</span>
+                    <button class="add-to-cart" onclick="addToCart('Highlighters','100')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <div id="office-essentials" class="category-section">
+            <h2 class="section-heading">Office Essentials</h2>
+          <div class="product-grid">
+             <div class="product-card">
+                <img src="desk-orgainzer.webp" alt="desk-organizer">
+                <div class="product-info">
+                    <h3>Desk Organizer</h3>
+                    <p>Stationery Storage Holders for Pen-Pencil, mobile, remote, etc.</p>
+                    <span class="price">Rs. 350</span>
+                    <button class="add-to-cart" onclick="addToCart('Desk Organizer','350')">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="files.webp" alt="files">
+                <div class="product-info">
+                    <h3>A4 Clipboards(Set of 2)</h3>
+                    <p>Multi-Functional file folder clips for office and professionals.</p>
+                    <span class="price">Rs. 180</span>
+                    <button class="add-to-cart" onclick="addToCart('Clipboards','180')">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="officeBag.webp" alt="office-bags">
+                <div class="product-info">
+                    <h3>Office Bag</h3>
+                    <p>Laptop Messenger Office Bag Briefcase for Work.</p>
+                    <span class="price">Rs. 600</span>
+                    <button class="add-to-cart" onclick="addToCart('Office Bag','600')">Add to Cart</button>
+                </div>
+            </div>
+          </div>  
+        </div>
+
+        <div id="novels" class="category-section">
+            <h2 class="section-heading">Novels</h2>
+            <div class="product-grid">
+                 <div class="product-card">
+                <img src="too-good-to-be-true.webp" alt="fictional-book">
+                <div class="product-info">
+                    <h3>To Good to Be True</h3>
+                    <p>To Good to Be True: A smart, funny will-they-won't-they romance by mostlysane.</p>
+                    <span class="price">Rs. 450</span>
+                    <button class="add-to-cart" onclick="addToCart('Novel-Too good to be true','450')">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="a-little-life.webp" alt="a-little-life">
+                <div class="product-info">
+                    <h3>A Little Life</h3>
+                    <p>A Little Life: The Million-Copy Bestseller by Hanya Yanagihara</p>
+                    <span class="price">Rs. 750</span>
+                    <button class="add-to-cart" onclick="addToCart('Novel-A Little Life','750')">Add to Cart</button>
+                </div>
+            </div>
+
+
+             <div class="product-card">
+                <img src="days-at-morisaki.jpg" alt="days-at-morisaki">
+                <div class="product-info">
+                    <h3>Days at the Morisaki Shop</h3>
+                    <p>Days at the Morisaki Shop:The perfect book to curl up
+                    with - for lovers of Japanese translated fiction everywhere by Satoshi Yagisawa</p>
+                    <span class="price">Rs. 350</span>
+                    <button class="add-to-cart" onclick="addToCart('Novel-Days at Morisaki Shop','350')">Add to Cart</button>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <div id="games-sports" class="category-section">
+             <h2 class="section-heading">Games and Sports</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="chess.webp" alt="chess">
+                    <div class="product-info">
+                        <h3>Chess</h3>
+                        <p>25cm Magnetic chess board Game Foldable Chess with Magnetic Pawns Portable Chess Board for adults.</p>
+                        <span class="price">Rs. 450</span>
+                        <button class="add-to-cart" onclick="addToCart('Chess','450')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="badminton.jpg" alt="badminton">
+                    <div class="product-info">
+                        <h3>Badminton</h3>
+                        <p>Badminton Rackets Aluminium Badminton Rackets with Full Cover Bag Standard Shuttle Bat Lightweight-Blue</p>
+                        <span class="price">Rs. 300</span>
+                        <button class="add-to-cart" onclick="addToCart('Badminton','300')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="cricket.webp" alt="cricket">
+                    <div class="product-info">
+                        <h3>Cricket Bat</h3>
+                        <p>MBF Scoop Popular Willow Premium Criket Bat With Ball and Cover Bag</p>
+                        <span class="price">Rs. 750</span>
+                        <button class="add-to-cart"onclick="addToCart('Cricket Bat ','750')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>  
+</body>
+</html>
